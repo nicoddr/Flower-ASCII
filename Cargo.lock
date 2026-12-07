@@ -5,3 +5,7 @@ version = 4
 [[package]]
 name = "bouquet-wasm"
 version = "0.3.0"
+
+[[package]]
+name = "cozy_cat_wasm"
+version = "0.1.0"

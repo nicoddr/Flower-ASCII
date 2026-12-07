@@ -1,0 +1,8 @@
+[package]
+name = "cozy_cat_wasm"
+version = "0.1.0"
+edition = "2021"
+description = "Real-time 3D colorized ASCII art scene: a cozy grey British Shorthair cat by a snowy window with flowers and a curious visiting rat"
+
+[lib]
+crate-type = ["cdylib", "rlib"]

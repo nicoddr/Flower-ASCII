@@ -27,18 +27,23 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Run Rust tests
-        run: cargo test
+        run: cargo test --workspace
 
       - name: Build Rust to WebAssembly
-        run: cargo build --target wasm32-unknown-unknown --release
+        run: cargo build --workspace --target wasm32-unknown-unknown --release
 
       - name: Stage static GitHub Pages artifact
         run: |
-          mkdir -p _site
+          mkdir -p _site/cat
           cp index.html style.css app.js .nojekyll _site/
           cp target/wasm32-unknown-unknown/release/bouquet_wasm.wasm _site/bouquet.wasm
           WASM_B64=$(base64 -w 0 _site/bouquet.wasm)
           printf '// Auto-generated in CI from bouquet.wasm\nwindow.__BOUQUET_WASM_B64__ = "%s";\n' "$WASM_B64" > _site/wasm_fallback.js
+
+          cp cat/index.html cat/style.css cat/app.js _site/cat/
+          cp target/wasm32-unknown-unknown/release/cozy_cat_wasm.wasm _site/cat/scene.wasm
+          CAT_B64=$(base64 -w 0 _site/cat/scene.wasm)
+          printf '// Auto-generated in CI from scene.wasm\nwindow.__SCENE_WASM_B64__ = "%s";\n' "$CAT_B64" > _site/cat/wasm_fallback.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
